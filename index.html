@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finé's 1531 world map, redrawn for today</title>
+<meta name="description" content="Oronce Finé's 1531 double-heart world map redrawn with modern coastlines, in the same projection and frame. Drag to compare then and now.">
+<link rel="canonical" href="https://thiagopanda.github.io/fine-1531-modern/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://thiagopanda.github.io/fine-1531-modern/">
+<meta property="og:title" content="Finé's 1531 world map, redrawn for today">
+<meta property="og:description" content="Oronce Finé's 1531 double-heart world map redrawn with modern coastlines, in the same projection and frame. Drag to compare then and now.">
+<meta property="og:image" content="https://thiagopanda.github.io/fine-1531-modern/hearts.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d6a548,#2a1f10);--ink:light-dark(#22190d,#f1e4c4);--deep:light-dark(#2a2015,#171008);--on:#f3e6c6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+header,section,footer{max-width:1240px;margin:auto;padding:28px 16px}
+h1,h2{font:400 clamp(32px,5vw,50px)/1.05 "IM Fell English",Georgia,serif;margin:0 0 10px;text-wrap:balance}h2{font-size:clamp(27px,4vw,38px)}
+p{margin:0;max-width:66ch}header{padding-bottom:16px}
+.stage{background:var(--deep);color:var(--on);padding:16px 0}.in{max-width:1240px;margin:auto;padding:0 16px}
+#view{overflow:auto;max-height:88vh}
+#map{position:relative;aspect-ratio:1500/1038;width:100%}
+#map img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+#map i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#7d2415;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:12px}
+.bar label{flex:1 1 260px;display:flex;gap:12px;align-items:center}input{flex:1;height:44px;accent-color:#d6a548}
+button{font:inherit;min-width:44px;min-height:44px;padding:0 14px;background:none;color:inherit;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#d6a548;color:#22190d}:focus-visible{outline:3px solid #ef9a7c;outline-offset:2px}
+ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px}
+li b{display:block;font:400 23px/1.2 "IM Fell English",Georgia,serif;margin-bottom:4px}
+.size{margin-top:22px}.size div{height:34px;background:light-dark(#2a2015,#d6a548)}.size div.now{width:19%;background:#f3ecd8}.size p{margin:4px 0 12px}
+a{color:inherit;text-underline-offset:3px;line-height:1.9}.small{font-size:15px}.fam{width:100%;display:block;margin-top:20px}
+</style></head><body>
+<header><h1>Finé’s 1531 world, redrawn for today</h1><p>The same two hearts and the same frame, with the coastlines we now know. Drag across the map to compare.</p></header>
+<div class="stage"><div class="in"><div id="view"><div id="map"><img src="hearts.jpg" alt="Modern world map in Finé's double heart projection: northern hemisphere left, southern hemisphere right"><img id="old" src="original-1531.webp" alt="Oronce Finé's original world map of 1531"><i></i></div></div>
+<div class="bar"><label for="wipe">Today<input id="wipe" type="range" min="0" max="100" value="50" aria-label="How much of the 1531 map to show">1531</label><span id="zoom" role="group" aria-label="Zoom"><button data-z="1" aria-pressed="true">Fit</button> <button data-z="2" aria-pressed="false">2×</button> <button data-z="3" aria-pressed="false">3×</button></span></div></div></div>
+<section><h2>The southern land was about five times too big</h2><p>His projection keeps areas true, so the two can be compared directly. He labelled it “recently discovered, but not yet fully known”.</p>
+<div class="size"><div></div><p>Terra Australis, 1531: about 73 million km²</p><div class="now"></div><p>Antarctica today: about 14 million km², ice shelves included</p></div><p class="small">The 1531 figure comes from a hand-traced outline, so treat it as approximate.</p>
+<ul>
+<li><b>America is its own continent</b>Finé ran North America straight into Asia. The Bering Strait separates them.</li>
+<li><b>The Pacific is vast</b>With America attached to Asia, he left little room for a North Pacific. It now fills the upper left lobe.</li>
+<li><b>Australia and New Zealand appear</b>Neither is recognisable on his map. His “Regio Patalis” is a promontory of the imagined southern land.</li>
+<li><b>Brazil is in South America</b>He wrote “Brasielie Regio” on the southern continent, on the opposite side from America.</li>
+<li><b>The Arctic is a sea</b>He drew land around the North Pole. It is ocean, much of it covered by floating ice.</li>
+<li><b>It is not an early map of Antarctica</b>Some have read it as an ice-free Antarctica. The size and position don’t fit, and the first confirmed sightings came in 1820.</li>
+</ul></section>
+<section><h2>The same world in a familiar layout</h2><p>Here is the same modern data with north at the top. This Equal Earth projection also keeps areas true.</p><img class="fam" src="world-today-familiar.png" alt="Modern world map in the Equal Earth projection"></section>
+<section><h2>Take the maps with you</h2><p><a href="world-today-hearts.png">Double-heart map, PNG</a> (4500 px wide, 9 MB)<br><a href="hearts-today.svg">Double-heart map, SVG without the frame</a> (6 MB)<br><a href="world-today-familiar.png">Familiar world map, PNG</a> (1 MB)<br><a href="familiar-today.svg">Familiar world map, SVG</a> (3 MB)<br><a href="https://github.com/thiagopanda/fine-1531-modern">Source on GitHub</a></p></section>
+<footer><p class="small">Coastlines, borders, lakes and rivers: Natural Earth, public domain. Borders follow its de facto lines, and some are disputed. Mountain marks are decorative and only roughly placed. The ornamental frame is from the 1531 print.</p></footer>
+<script>{
+const m=document.getElementById('map'),w=document.getElementById('wipe'),v=document.getElementById('view');
+const set=x=>{w.value=x;m.style.setProperty('--x',x+'%')};set(50);
+w.addEventListener('input',()=>set(w.value));
+const at=e=>{const r=m.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)))};
+m.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&e.buttons)at(e)});m.addEventListener('click',at);m.addEventListener('dragstart',e=>e.preventDefault());
+document.getElementById('zoom').addEventListener('click',e=>{const z=e.target.dataset.z;if(!z)return;const cx=(v.scrollLeft+v.clientWidth/2)/v.scrollWidth,cy=(v.scrollTop+v.clientHeight/2)/v.scrollHeight;
+m.style.width=z*100+'%';v.scrollLeft=cx*v.scrollWidth-v.clientWidth/2;v.scrollTop=cy*v.scrollHeight-v.clientHeight/2;
+for(const b of document.querySelectorAll('#zoom button'))b.setAttribute('aria-pressed',b===e.target)});
+}</script></body></html>
