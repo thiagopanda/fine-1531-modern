@@ -80,3 +80,14 @@ const T=[[903,440],[912,395],[935,350],[985,295],[1040,268],[1095,262],[1150,285
 let a=0;T.forEach((p,i)=>{const q=T[(i+1)%T.length];a+=p[0]*q[1]-q[0]*p[1]});a=Math.abs(a/2);const k=(6371*PI/2/R)**2;
 console.log('Fine Terra Australis Mkm2',(a*k/1e6).toFixed(1),'today Antarctica',(d3.geoArea(ant)*6371**2/1e6).toFixed(1));
 let ha=0;const pts=sO.slice(1,-1).split('L').map(s=>s.split(' ').map(Number));pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];ha+=p[0]*q[1]-q[0]*p[1]});console.log('heart area check /hemisphere',Math.abs(ha/2)*k/(2*PI*6371**2));
+// label-free hearts for the globe: north-pointing mountains, sea hatching along the parallels
+{const G=l=>l*180/PI,K=R/(PI/2);let g=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1038"><defs>`+parts.map(p=>`<clipPath id="g${p[6]}"><path d="${p[0]}"/></clipPath>`).join('')+`</defs><rect width="1500" height="1038" fill="${SEA}"/>`;
+for(const [o,P,,ins,cx,cy,id] of parts){const s=id==='n'?1:-1;let h='';
+ for(let a=.6;a<89;a+=.57){const px=K*Math.cos(a*PI/180);let x=-180;while(x<180){const l=G((14+rnd()*42)/px),e=Math.min(179.9,x+l),n=Math.max(2,Math.ceil((e-x)/4));
+  for(let i=0;i<=n;i++){const q=P([L0+x+.05+(e-x-.05)*i/n,s*a]);h+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}x+=l+G((2+rnd()*9)/px)}}
+ let m='';for(const r of ranges){const line={type:'LineString',coordinates:r},n=Math.max(1,Math.round(G(d3.geoLength(line))/1.7));
+  for(let i=0;i<r.length-1;i++){const f=d3.geoInterpolate(r[i],r[i+1]),c=Math.max(1,Math.round(n*d3.geoDistance(r[i],r[i+1])/d3.geoLength(line)));
+   for(let j=0;j<c;j++){const ll=f((j+.5)/c);if(!ins(ll))continue;const p=P(ll),q=P([ll[0],ll[1]+.3]),z=3.6+rnd()*2,t=G(Math.atan2(q[1]-p[1],q[0]-p[0]))+90;
+    m+=`<path transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${t.toFixed(0)}) scale(${z.toFixed(2)})" d="M-1 .5Q-.3 0 0 -.8Q.4 0 1 .5M.22 -.47l-.12 .38M.44 -.14l-.12 .38"/>`}}}
+ g+=`<g clip-path="url(#g${id})"><path d="${h}" fill="none" stroke="${INK}" stroke-width=".42" opacity=".5"/>${body(P)}<g fill="none" stroke="${INK}" stroke-width=".13" stroke-linecap="round" opacity=".75">${m}</g></g>`}
+fs.writeFileSync(OUT+'/globe-today.svg',g+'</svg>')}

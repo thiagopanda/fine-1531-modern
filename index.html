@@ -30,10 +30,18 @@ ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:
 li b{display:block;font:400 23px/1.2 "IM Fell English",Georgia,serif;margin-bottom:4px}
 .size{margin-top:22px}.size div{height:34px;background:light-dark(#2a2015,#d6a548)}.size div.now{width:19%;background:#f3ecd8}.size p{margin:4px 0 12px}
 a{color:inherit;text-underline-offset:3px;line-height:1.9}.small{font-size:15px}.fam{width:100%;display:block;margin-top:20px}
+#globebox{position:relative;aspect-ratio:1500/1038;overflow:hidden;width:min(100%,calc(80vh*1500/1038));margin:auto}#globe{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s}#globe:active{cursor:grabbing}.ready #globe{opacity:1}
+#globebox>img{display:none}.still>img{display:block!important;width:100%;height:100%;object-fit:contain}.still>canvas{display:none!important}
+#glabels span{position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:pre;text-align:center;font:calc(var(--z)*clamp(9px,1.25vw,15px))/1 "IM Fell English",Georgia,serif;letter-spacing:.06em;color:#22190d;text-shadow:0 0 3px #dba94b,0 0 3px #dba94b,0 0 5px #dba94b}
+#glabels .sea{font-style:italic;letter-spacing:.02em;text-shadow:0 0 3px #d3c7a3,0 0 3px #d3c7a3,0 0 5px #d3c7a3}
+.stage h2{margin-top:8px}.stage p{margin-bottom:12px}@media(max-width:700px){#globebox{aspect-ratio:1;width:min(100%,80vh)}}
 </style></head><body>
 <header><h1>Finé’s 1531 world, redrawn for today</h1><p>The same two hearts and the same frame, with the coastlines we now know. Drag across the map to compare.</p></header>
 <div class="stage"><div class="in"><div id="view"><div id="map"><img src="hearts.jpg" alt="Modern world map in Finé's double heart projection: northern hemisphere left, southern hemisphere right"><img id="old" src="original-1531.webp" alt="Oronce Finé's original world map of 1531"><i></i></div></div>
 <div class="bar"><label for="wipe">Today<input id="wipe" type="range" min="0" max="100" value="50" aria-label="How much of the 1531 map to show">1531</label><span id="zoom" role="group" aria-label="Zoom"><button data-z="1" aria-pressed="true">Fit</button> <button data-z="2" aria-pressed="false">2×</button> <button data-z="3" aria-pressed="false">3×</button></span></div></div></div>
+<div class="stage"><div class="in"><h2>Fold the hearts into a globe</h2><p>Finé’s two hearts are one globe, cut open and laid flat. Every step of the fold keeps areas true. Drag to turn it.</p>
+<div id="globebox"><canvas id="globe" tabindex="0" role="img" aria-label="Animation: the two heart-shaped maps fold together into a turning globe, first with today's map, then with the 1531 map. Arrow keys turn the globe."></canvas><div id="glabels" aria-hidden="true"></div><img src="globe-still.jpg" loading="lazy" alt="The modern map as a globe"></div>
+<div class="bar" id="gctl"><button id="gplay">Play</button><label for="fold">Flat<input id="fold" type="range" min="0" max="100" value="0" aria-label="How far the map is folded into a globe">Globe</label><span role="group" aria-label="Map on the globe"><button id="gnow" aria-pressed="true">Today</button> <button id="gold" aria-pressed="false">1531</button></span></div></div></div>
 <section><h2>The southern land was about five times too big</h2><p>His projection keeps areas true, so the two can be compared directly. He labelled it “recently discovered, but not yet fully known”.</p>
 <div class="size"><div></div><p>Terra Australis, 1531: about 73 million km²</p><div class="now"></div><p>Antarctica today: about 14 million km², ice shelves included</p></div><p class="small">The 1531 figure comes from a hand-traced outline, so treat it as approximate.</p>
 <ul>
@@ -56,4 +64,4 @@ m.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&e.buttons)at(e)
 document.getElementById('zoom').addEventListener('click',e=>{const z=e.target.dataset.z;if(!z)return;const cx=(v.scrollLeft+v.clientWidth/2)/v.scrollWidth,cy=(v.scrollTop+v.clientHeight/2)/v.scrollHeight;
 m.style.width=z*100+'%';v.scrollLeft=cx*v.scrollWidth-v.clientWidth/2;v.scrollTop=cy*v.scrollHeight-v.clientHeight/2;
 for(const b of document.querySelectorAll('#zoom button'))b.setAttribute('aria-pressed',b===e.target)});
-}</script></body></html>
+}</script><script type="module" src="globe.js"></script></body></html>
